@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090307">
+  <title>The XxDIExX</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; color: #fff;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 5%, rgba(255, 0, 42, .30), transparent 42%),
+        radial-gradient(ellipse at 10% 55%, rgba(145, 0, 24, .20), transparent 38%),
+        radial-gradient(ellipse at 90% 80%, rgba(255, 15, 55, .13), transparent 35%),
+        linear-gradient(145deg, #090307 0%, #16050c 48%, #050306 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.012) 4px);
+      opacity: .35;
+    }
+    .wrap { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 88px 0 32px; }
+    header { text-align: center; margin-bottom: 56px; }
+    .eyebrow { color: #ff526d; letter-spacing: .38em; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+    h1 {
+      margin: 16px 0 12px; font-size: clamp(44px, 9vw, 82px); line-height: .98;
+      letter-spacing: -.065em; font-weight: 950;
+      text-shadow: 0 0 18px rgba(255, 0, 48, .55), 0 0 55px rgba(255, 0, 48, .28);
+    }
+    .subtitle { color: #c9aeb5; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+    .downloads { display: grid; gap: 24px; max-width: 650px; margin: 0 auto; }
+    .panel {
+      position: relative; overflow: hidden; padding: 28px;
+      border: 1px solid rgba(255, 65, 92, .35); border-radius: 18px;
+      background: linear-gradient(135deg, rgba(45, 8, 19, .88), rgba(13, 7, 11, .94));
+      box-shadow: 0 12px 45px rgba(0,0,0,.38), 0 0 32px rgba(220,0,40,.10), inset 0 1px rgba(255,255,255,.045);
+      text-align: center;
+    }
+    .panel::before { content:""; position:absolute; width:220px; height:120px; top:-90px; left:calc(50% - 110px); background:#ff123d; filter:blur(75px); opacity:.24; }
+    .panel h2 { position:relative; margin:0 0 9px; font-size: clamp(25px, 5vw, 34px); letter-spacing:-.035em; }
+    .panel p { position:relative; margin:0 0 22px; color:#b99da5; font-size:13px; }
+    .download {
+      position:relative; display:inline-flex; justify-content:center; align-items:center; gap:10px;
+      min-width:190px; padding:14px 24px; border:1px solid #ff536e; border-radius:9px;
+      background:linear-gradient(135deg, #ff234b, #b9002b); color:white; text-decoration:none;
+      text-transform:uppercase; letter-spacing:.13em; font-size:12px; font-weight:900;
+      box-shadow:0 0 22px rgba(255, 0, 55, .28); cursor:pointer; transition:.2s ease;
+    }
+    .download:hover { transform:translateY(-2px); box-shadow:0 0 32px rgba(255,0,55,.52); filter:brightness(1.12); }
+    .download:active { transform:translateY(0); }
+    .file-note { display:block; margin-top:15px; color:#8d737b; font-size:11px; }
+    footer { padding:56px 0 12px; text-align:center; color:#806b72; font-size:12px; letter-spacing:.18em; text-transform:uppercase; }
+    footer strong { color:#e7a1ad; font-weight:800; }
+    @media (max-width:520px) { .wrap{padding-top:62px}.panel{padding:24px 16px} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="eyebrow">Official</div>
+      <h1>XcodeX</h1>
+      <div class="subtitle">Forge · Minecraft 1.20.1</div>
+    </header>
+
+    <section class="downloads" aria-label="Downloads">
+      <article class="panel">
+        <h2>The XxDIExX</h2>
+        <p>1.1.1</p>
+        <button class="download" type="button" id="mainDownload">↓ &nbsp; Download</button>
+        <span class="file-note">xxdiexx-forge-1.1.1+mc1.20.1-build.40</span>
+      </article>
+
+      <article class="panel">
+        <h2>Circuit.jar</h2>
+        <p>1.0</p>
+        <a class="download" href="https://cdn.modrinth.com/data/NqZWaNEN/versions/pEXVINlK/circuit.jar-forge-1.0%2Bmc1.20.1.jar?mr_download_reason=standalone" download>↓ &nbsp; Download</a>
+        <span class="file-note">circuit.jar-forge-1.0+mc1.20.1.jar</span>
+      </article>
+    </section>
+
+    <footer><strong>XcodeX Community</strong> · 2026</footer>
+  </main>
+
+  <script>
+    document.getElementById("mainDownload").addEventListener("click", () => {
+      const files = [
+        "https://cdn.modrinth.com/data/42o8DLvH/versions/XwkfLGVJ/xxdiexx-forge-1.1.1%2Bmc1.20.1-build.40.jar?mr_download_reason=standalone",
+        "https://cdn.modrinth.com/data/8BmcQJ2H/versions/pyB0jIsx/geckolib-forge-1.20.1-4.4.2.jar?mr_download_reason=standalone"
+      ];
+      files.forEach((url, index) => {
+        setTimeout(() => {
+          const link = document.createElement("a");
+          link.href = url;
+          link.rel = "noopener";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+        }, index * 700);
+      });
+    });
+  </script>
+</body>
+</html>
